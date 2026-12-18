@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест-закрепление: Рост международной напряжённости в 1930-е гг. Гражданская война в Испании</title>
+<style>
+  :root{--acc:#6d2e5b;--gold:#c9a86a;--ok:#2e7d32;--bad:#c62828;--bg:#f4efe4;--card:#fdfbf6}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:#222;min-height:100vh;display:flex;flex-direction:column}
+  header{background:linear-gradient(135deg,#2b1a26,#54304a);color:#f3efe6;padding:14px 18px;border-bottom:4px solid var(--gold);text-align:center}
+  header h1{font-size:1.15rem;letter-spacing:.5px}
+  header p{font-size:.8rem;opacity:.85;font-style:italic;margin-top:4px}
+  main{flex:1;display:flex;justify-content:center;padding:16px}
+  .card{background:var(--card);border:2px solid var(--gold);border-radius:10px;max-width:760px;width:100%;padding:22px 26px;box-shadow:0 3px 12px rgba(0,0,0,.15);align-self:flex-start}
+  .badge{display:inline-block;background:var(--acc);color:#fff;font-size:.72rem;border-radius:11px;padding:3px 12px;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
+  .qtext{font-size:1.05rem;font-weight:bold;color:var(--acc);margin-bottom:14px;line-height:1.45}
+  .hint{font-size:.78rem;font-style:italic;color:#8a7a60;margin:-8px 0 12px}
+  .prog{display:flex;gap:4px;margin-bottom:16px}
+  .prog i{flex:1;height:8px;border-radius:4px;background:#e2d9c6}
+  .prog i.cur{background:var(--gold)} .prog i.ok{background:var(--ok)} .prog i.bad{background:var(--bad)}
+  .opt{display:block;background:#fff;border:2px solid #d8cdb4;border-radius:8px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font-size:.95rem;transition:.15s}
+  .opt:hover{border-color:var(--gold)}
+  .opt input{margin-right:10px;transform:scale(1.15)}
+  .ord{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #d8cdb4;border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:.95rem}
+  .ord .n{min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:bold}
+  .ord .t{flex:1}
+  .ord button{width:32px;height:30px;border:1px solid #c9b98f;background:#f3ead6;border-radius:6px;cursor:pointer;font-size:1rem}
+  .ord button:disabled{opacity:.35;cursor:default}
+  .mrow{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #d8cdb4;border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:.92rem;flex-wrap:wrap}
+  .mrow b{color:var(--acc)}
+  .mrow select{margin-left:auto;padding:6px 8px;font-family:inherit;font-size:.88rem;border:2px solid #d8cdb4;border-radius:6px;background:#fdfbf6;max-width:260px}
+  .btn{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:11px 26px;font-family:inherit;font-size:.95rem;cursor:pointer;margin-top:8px}
+  .btn:hover{background:#4d1f3f}
+  .btn.sec{background:#fff;color:var(--acc);border:2px solid var(--acc);margin-left:8px}
+  .fb{margin-top:14px;border-radius:8px;padding:12px 16px;font-size:.9rem;line-height:1.5}
+  .fb.ok{background:#e8f5e9;border-left:5px solid var(--ok)}
+  .fb.bad{background:#ffebee;border-left:5px solid var(--bad)}
+  .fb b.t{display:block;font-size:1rem;margin-bottom:4px}
+  .fb .ans{margin-top:6px;color:#555}
+  .score{text-align:center;padding:10px 0 18px}
+  .score .big{font-size:3rem;font-weight:bold;color:var(--acc)}
+  .score .grade{display:inline-block;font-size:1.3rem;font-weight:bold;color:#fff;border-radius:10px;padding:6px 22px;margin:8px 0}
+  .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+  .stat{background:#fff;border:2px solid #d8cdb4;border-radius:8px;padding:8px 14px;font-size:.82rem;text-align:center}
+  .stat b{display:block;font-size:1.1rem;color:var(--acc)}
+  .err{background:#fff;border:2px solid #e5c9c9;border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:.88rem;line-height:1.45}
+  .err b{color:var(--bad)} .err .ca{color:var(--ok)}
+  h2.res{color:var(--acc);font-size:1.1rem;margin:14px 0 10px;border-bottom:2px solid var(--gold);padding-bottom:4px}
+  @media(max-width:560px){.card{padding:16px}.mrow select{max-width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🇪🇸 Тест-закрепление: гражданская война в Испании (1936–1939)</h1>
+  <p>10 вопросов: хронология • персоналии • суждения (§ 9, Всеобщая история, 10 класс)</p>
+</header>
+<main><div class="card" id="app"></div></main>
+
+<script>
+const SEC={chrono:'Хронология',perso:'Персоналии',judg:'Суждения'};
+const Q=[
+/* ——— ХРОНОЛОГИЯ ——— */
+{sec:'chrono',type:'order',text:'Расположите события в хронологической последовательности (от раннего к позднему):',
+ items:[{id:'guad',l:'Сражение под Гвадалахарой'},{id:'kong',l:'VII конгресс Коминтерна (курс на создание народных фронтов)'},{id:'pad',l:'Падение Испанской Республики'},{id:'war',l:'Начало гражданской войны в Испании'}],
+ correct:['kong','war','guad','pad'],
+ ex:'VII конгресс Коминтерна — 1935 г.; начало гражданской войны — июль 1936 г.; сражение под Гвадалахарой — март 1937 г.; падение Республики — весна 1939 г.'},
+{sec:'chrono',type:'order',text:'Расположите события в хронологической последовательности (от раннего к позднему):',
+ items:[{id:'pak',l:'Заключение Антикоминтерновского пакта между Германией и Японией'},{id:'ln',l:'Выход Германии из Лиги Наций'},{id:'it',l:'Присоединение Италии к Антикоминтерновскому пакту'},{id:'rein',l:'Ввод германского вермахта в демилитаризованную Рейнскую зону'}],
+ correct:['ln','rein','pak','it'],
+ ex:'Германия вышла из Лиги Наций в 1933 г.; вермахт занял Рейнскую зону в марте 1936 г.; Антикоминтерновский пакт подписан в ноябре 1936 г.; Италия присоединилась к нему в 1937 г.'},
+{sec:'chrono',type:'single',text:'Какое из перечисленных событий произошло ПОЗЖЕ остальных?',
+ opts:['Победа Народного фронта на парламентских выборах в Испании','Начало мятежа военных против Испанской Республики','Оборона Мадрида от войск Франко','Сражение под Гвадалахарой'],correct:3,
+ ex:'Выборы — февраль 1936 г.; мятеж — июль 1936 г.; оборона Мадрида — ноябрь 1936 г.; Гвадалахара — март 1937 г.'},
+{sec:'chrono',type:'match',text:'Установите соответствие между датами и событиями:',
+ left:[{id:'А',l:'Февраль 1936 г.'},{id:'Б',l:'Июль 1936 г.'},{id:'В',l:'Ноябрь 1936 г.'},{id:'Г',l:'Начало 1939 г.'}],
+ right:[{id:1,l:'Захват франкистами Каталонии'},{id:2,l:'Победа Народного фронта на парламентских выборах в Испании'},{id:3,l:'Бомбардировка Герники германской авиацией'},{id:4,l:'Начало мятежа военных против Испанской Республики'},{id:5,l:'Оборона Мадрида: войска Франко остановлены на окраинах столицы'}],
+ answer:{'А':2,'Б':4,'В':5,'Г':1},
+ ex:'Февраль 1936 г. — победа Народного фронта на выборах; июль 1936 г. — мятеж военных; ноябрь 1936 г. — оборона Мадрида; начало 1939 г. — захват Каталонии. Лишний элемент (3): Герника была уничтожена в апреле 1937 г.'},
+/* ——— ПЕРСОНАЛИИ ——— */
+{sec:'perso',type:'match',text:'Установите соответствие между историческими деятелями и их ролью:',
+ left:[{id:'А',l:'Франсиско Франко'},{id:'Б',l:'Франсиско Ларго Кабальеро'},{id:'В',l:'Х. Диас'},{id:'Г',l:'Пабло Пикассо'}],
+ right:[{id:1,l:'Лидер испанских коммунистов'},{id:2,l:'Автор картины «Герника»'},{id:3,l:'Вождь мятежников, провозглашённый главой государства с диктаторскими полномочиями (каудильо)'},{id:4,l:'Лидер социалистов, возглавивший правительство Республики'},{id:5,l:'Лидер испанских либералов после падения монархии'}],
+ answer:{'А':3,'Б':4,'В':1,'Г':2},
+ ex:'Франко — вождь мятежников и каудильо; Кабальеро — лидер социалистов, глава правительства Республики; Х. Диас — лидер коммунистов; Пикассо — автор «Герники». Лишний элемент (5) относится к М. Асанье.'},
+{sec:'perso',type:'single',text:'Картина «Предчувствие гражданской войны», в которой распадающееся человеческое тело стало символом братоубийственной бойни, принадлежит:',
+ opts:['Пабло Пикассо','Сальвадору Дали','Франсиско Гойе','Анри Матиссу'],correct:1,
+ ex:'Картину «Предчувствие гражданской войны» создал С. Дали; П. Пикассо после бомбардировки Герники написал картину «Герника».'},
+{sec:'perso',type:'single',text:'Кто возглавил либеральное правительство Испании после падения монархии в 1931 г.?',
+ opts:['Ф. Ларго Кабальеро','Х. Диас','М. Асанья','Ф. Франко'],correct:2,
+ ex:'После падения монархии в 1931 г. к власти пришли либералы во главе с М. Асаньей и социалисты во главе с Ф. Ларго Кабальеро.'},
+/* ——— СУЖДЕНИЯ ——— */
+{sec:'judg',type:'multi',text:'Выберите ВЕРНЫЕ суждения (может быть несколько):',
+ opts:['Политика «невмешательства» означала отказ продавать оружие Республике, тогда как Германия и Италия фактически продолжали помогать франкистам.','СССР с осени 1936 г. поставлял Республике оружие, направлял в Испанию лётчиков, танкистов и военных советников.','Великобритания и Франция открыто снабжали Испанскую Республику вооружением.','Антикоминтерновский пакт формально был направлен против Коминтерна и СССР.'],
+ correct:[0,1,3],
+ ex:'Верны суждения 1, 2 и 4. Западные демократии объявили политику «невмешательства» и отказали Республике в продаже оружия, боясь «перекидывания» революции в свои страны.'},
+{sec:'judg',type:'tf',text:'Одной из причин поражения Испанской Республики стали разногласия в лагере Народного фронта, вылившиеся в мае 1937 г. в вооружённые столкновения коммунистов и анархистов в Барселоне.',
+ correct:true,
+ ex:'Верно: взаимная борьба коммунистов и анархистов парализовала работу правительства и пагубно повлияла на положение на фронте.'},
+{sec:'judg',type:'multi',text:'Выберите ВЕРНЫЕ суждения об итогах и значении войны (может быть несколько):',
+ opts:['Гражданская война в Испании стала первым крупным международным столкновением сил фашизма и демократии.','Придя к власти, Франко немедленно передал власть восстановленному королю.','Политика умиротворения и «невмешательства» западных держав способствовала победе франкистов.','Война завершилась победой Республики и восстановлением демократии в Испании.'],
+ correct:[0,2],
+ ex:'Верны суждения 1 и 3. Франко восстановил монархию, но завещал передать власть королю лишь после своей смерти; весной 1939 г. Республика пала, в стране установилась диктатура.'}
+];
+
+const app=document.getElementById('app');
+let cur=0,res=[],state=null;
+
+function start(){cur=0;res=[];state={order:Q[0].items.map(i=>i.id)};render();}
+
+function render(){
+  const q=Q[cur];
+  app.innerHTML=`
+   <div class="prog">${Q.map((_,i)=>`<i class="${i<cur?(res[i]?'ok':'bad'):(i===cur?'cur':'')}"></i>`).join('')}</div>
+   <span class="badge">${SEC[q.sec]} · вопрос ${cur+1} из ${Q.length}</span>
+   <div class="qtext">${q.text}</div>
+   <div id="body"></div>
+   <div id="fb"></div>
+   <button class="btn" id="check">Проверить</button>
+   <button class="btn sec" id="next" style="display:none">${cur<Q.length-1?'Следующий вопрос →':'К результатам →'}</button>`;
+  const body=document.getElementById('body');
+  if(q.type==='single'||q.type==='tf'){
+    const opts=q.type==='tf'?['Верно','Неверно']:q.opts;
+    body.innerHTML=opts.map((o,i)=>`<label class="opt"><input type="radio" name="r" value="${i}">${o}</label>`).join('');
+  }else if(q.type==='multi'){
+    body.innerHTML=`<div class="hint">Отметьте все верные суждения.</div>`+q.opts.map((o,i)=>`<label class="opt"><input type="checkbox" value="${i}">${o}</label>`).join('');
+  }else if(q.type==='order'){
+    body.innerHTML=`<div class="hint">Используйте стрелки, чтобы расставить события по порядку.</div><div id="olist"></div>`;
+    drawOrder();
+  }else if(q.type==='match'){
+    body.innerHTML=q.left.map(li=>`<div class="mrow"><b>${li.id}</b> ${li.l}
+      <select data-l="${li.id}"><option value="">— выберите —</option>${q.right.map(r=>`<option value="${r.id}">${r.id}) ${r.l}</option>`).join('')}</select></div>`).join('');
+  }
+  document.getElementById('check').onclick=check;
+  document.getElementById('next').onclick=()=>{cur<Q.length-1?(cur++,state={order:Q[cur].type==='order'?Q[cur].items.map(i=>i.id):null},render()):showRes();};
+}
+
+function drawOrder(){
+  const q=Q[cur],list=document.getElementById('olist');
+  list.innerHTML=state.order.map((id,pos)=>{const it=q.items.find(i=>i.id===id);
+    return `<div class="ord"><span class="n">${pos+1}</span><span class="t">${it.l}</span>
+      <button data-d="-1" data-p="${pos}" ${pos===0?'disabled':''}>↑</button>
+      <button data-d="1" data-p="${pos}" ${pos===state.order.length-1?'disabled':''}>↓</button></div>`;}).join('');
+  list.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const p=+b.dataset.p,d=+b.dataset.d,t=state.order[p];state.order[p]=state.order[p+d];state.order[p+d]=t;drawOrder();});
+}
+
+function check(){
+  const q=Q[cur];let ok=false,user='',corr='';
+  if(q.type==='single'||q.type==='tf'){
+    const sel=document.querySelector('input[name=r]:checked');
+    if(!sel){warn();return;}
+    const v=q.type==='tf'?(sel.value==='0'):+sel.value;
+    ok=(v===q.correct);
+    user=q.type==='tf'?(v?'Верно':'Неверно'):q.opts[v];
+    corr=q.type==='tf'?(q.correct?'Верно':'Неверно'):q.opts[q.correct];
+  }else if(q.type==='multi'){
+    const sel=[...document.querySelectorAll('#body input:checked')].map(i=>+i.value).sort();
+    if(!sel.length){warn();return;}
+    ok=JSON.stringify(sel)===JSON.stringify([...q.correct].sort());
+    user='№ '+sel.map(i=>i+1).join(', ');corr='№ '+q.correct.map(i=>i+1).join(', ');
+  }else if(q.type==='order'){
+    ok=JSON.stringify(state.order)===JSON.stringify(q.correct);
+    user=state.order.map(id=>q.items.find(i=>i.id===id).l).join(' → ');
+    corr=q.correct.map(id=>q.items.find(i=>i.id===id).l).join(' → ');
+  }else if(q.type==='match'){
+    const sels=[...document.querySelectorAll('#body select')];
+    if(sels.some(s=>!s.value)){warn();return;}
+    user=sels.map(s=>`${s.dataset.l}–${s.value}`).join(', ');
+    corr=q.left.map(li=>`${li.id}–${q.answer[li.id]}`).join(', ');
+    ok=sels.every(s=>+s.value===q.answer[s.dataset.l]);
+  }
+  res.push(ok);
+  document.querySelectorAll('#body input,#body select,#body button').forEach(e=>e.disabled=true);
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">
+    <b class="t">${ok?'✔ Верно!':'✘ Неверно.'}</b>${q.ex}
+    ${ok?'':`<div class="ans"><b>Ваш ответ:</b> ${user}<br><b>Правильный ответ:</b> ${corr}</div>`}</div>`;
+  document.getElementById('check').style.display='none';
+  document.getElementById('next').style.display='';
+  document.querySelector('.prog').children[cur].className=ok?'ok':'bad';
+}
+function warn(){document.getElementById('fb').innerHTML=`<div class="fb bad"><b class="t">Внимание</b>Сначала ответьте на все части вопроса.</div>`;}
+
+function corrOf(q){
+  if(q.type==='single')return q.opts[q.correct];
+  if(q.type==='tf')return q.correct?'Верно':'Неверно';
+  if(q.type==='multi')return '№ '+q.correct.map(i=>i+1).join(', ');
+  if(q.type==='order')return q.correct.map(id=>q.items.find(i=>i.id===id).l).join(' → ');
+  return q.left.map(li=>`${li.id}–${q.answer[li.id]}`).join(', ');
+}
+
+function showRes(){
+  const sc=res.filter(Boolean).length,pct=Math.round(sc/Q.length*100);
+  const g=sc>=9?['5','#2e7d32']:sc>=7?['4','#558b2f']:sc>=5?['3','#ef6c00']:['2','#c62828'];
+  const by=s=>{let t=0,c=0;Q.forEach((q,i)=>{if(q.sec===s){t++;if(res[i])c++;}});return `${c}/${t}`;};
+  const errs=Q.map((q,i)=>res[i]?null:`<div class="err"><b>Вопрос ${i+1} (${SEC[q.sec]}).</b> ${q.text}<br><span class="ca">✔ Правильный ответ: ${corrOf(q)}</span><br><i>${q.ex}</i></div>`).filter(Boolean).join('');
+  app.innerHTML=`<div class="prog">${res.map(r=>`<i class="${r?'ok':'bad'}"></i>`).join('')}</div>
+   <div class="score"><div class="big">${sc} / ${Q.length}</div><div>выполнено ${pct}%</div>
+   <div class="grade" style="background:${g[1]}">Оценка: ${g[0]}</div>
+   <div class="stats"><div class="stat"><b>${by('chrono')}</b>Хронология</div><div class="stat"><b>${by('perso')}</b>Персоналии</div><div class="stat"><b>${by('judg')}</b>Суждения</div></div></div>
+   ${errs?`<h2 class="res">Работа над ошибками</h2>${errs}`:`<h2 class="res">🎉 Отлично! Материал § 9 усвоен.</h2>`}
+   <div style="text-align:center"><button class="btn" onclick="start()">Пройти тест заново</button></div>`;
+}
+start();
+</script>
+</body>
+</html>
